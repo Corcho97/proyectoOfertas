@@ -9,8 +9,6 @@ import jakarta.persistence.Id;
 public class Local {
 
 
-
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idLocal;
@@ -21,6 +19,23 @@ public class Local {
     private double coordLocalLat;
     private double coordLocalLng;
     private String horario;
+
+    public Local(Long idLocal, String nombreLocal, String cuit, String email, String direccion, double coordLocalLat, double coordLocalLng, String horario) {
+        this.idLocal = idLocal;
+        this.nombreLocal = nombreLocal;
+        this.cuit = cuit;
+        this.email = email;
+        this.direccion = direccion;
+        this.coordLocalLat = coordLocalLat;
+        this.coordLocalLng = coordLocalLng;
+        this.horario = horario;
+    }
+
+    public Local () {
+
+    }
+
+
 
     public void setIdLocal(Long idLocal) {
         this.idLocal = idLocal;

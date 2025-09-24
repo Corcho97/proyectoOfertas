@@ -20,6 +20,20 @@ public class Cliente {
     private double coordUsuarioLng;
     private LocalDateTime fechaCreacion;
 
+    public Cliente(Long idCliente, String nombreCliente, String dni, String email, double coordUsuarioLat, double coordUsuarioLng, LocalDateTime fechaCreacion) {
+        this.idCliente = idCliente;
+        this.nombreCliente = nombreCliente;
+        this.dni = dni;
+        this.email = email;
+        this.coordUsuarioLat = coordUsuarioLat;
+        this.coordUsuarioLng = coordUsuarioLng;
+        this.fechaCreacion = fechaCreacion;
+    }
+
+    public Cliente () {
+
+    }
+
     public Long getIdCliente() {
         return idCliente;
     }
