@@ -92,3 +92,36 @@ public class Cliente {
 
 
 }
+/*@RestController
+@RequestMapping("/clientes")
+public class ClienteController {
+
+    private final ClienteService clienteService;
+
+    @Autowired
+    public ClienteController(ClienteService clienteService) {
+        this.clienteService = clienteService;
+    }
+
+    @PostMapping
+    public Cliente crearCliente(@RequestBody Cliente cliente) {
+        return clienteService.guardarCliente(cliente);
+    }
+
+    @GetMapping
+    public List<Cliente> obtenerClientes() {
+        return clienteService.listarClientes();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Cliente> obtenerCliente(@PathVariable Long id) {
+        return clienteService.buscarPorId(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
+    @DeleteMapping("/{id}")
+    public void eliminarCliente(@PathVariable Long id) {
+        clienteService.eliminarCliente(id);
+    }
+}*/
