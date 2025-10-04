@@ -8,6 +8,8 @@ public class ProyectoOfertasApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ProyectoOfertasApplication.class, args);
+
+
 	}
 
 }
