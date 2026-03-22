@@ -1,5 +1,7 @@
 package com.proyecto_ofertas_app.proyectoOfertas.service.oferta;
 
+import com.proyecto_ofertas_app.proyectoOfertas.dto.OfertaRequest;
+import com.proyecto_ofertas_app.proyectoOfertas.dto.OfertaResponse;
 import com.proyecto_ofertas_app.proyectoOfertas.model.Oferta;
 
 import java.util.List;
@@ -9,12 +11,16 @@ public interface OfertaService {
 
 
     //Crear
-    Oferta crearOferta (Oferta oferta);
+    Oferta crearOferta(OfertaRequest request);
     //modificacion parcial
-    Optional<Oferta> patchOferta(long idOferta, Oferta nuevaOferta);
+    Optional<Oferta> patchOferta(Long idOferta, Oferta modOferta);
     //eliminar
-    void eliminarOferta (long idOferta);
+    boolean eliminarOferta (Long idOferta);
     //ver
-    List<Oferta> verOferta (Oferta oferta);
+    List<Oferta> verOferta ();
+
+    //Buscar por fecha activa
+    List<OfertaResponse> buscarOfertaActiva ();
+
 }
 

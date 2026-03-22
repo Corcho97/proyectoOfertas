@@ -5,11 +5,12 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
+@Table (name = "ofertas")
 public class Oferta {
     //generacion automatica de ID
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long idOferta;
+    private Long idOferta;
     private String nombreProducto;
     private Double precioProducto;
     private String descripcion;
@@ -17,12 +18,12 @@ public class Oferta {
     private LocalDateTime fechaLimite;
     private String urlImagen;
 
-
-
     //Especificacion de union muchos a uno
+    //Muchas Of para un Local
     @ManyToOne
     //union de tablas, por medio del objeto de tipo "Local"
-    @JoinColumn(name = "idLocal", nullable = false)
+    //el join se realiza con el "id_local" tal cual esta en sql
+    @JoinColumn(name = "id_local", nullable = false)
     private Local local;
 
     public String getNombreProducto() {
@@ -80,5 +81,18 @@ public class Oferta {
     public void setUrlImagen(String urlImagen) {
         this.urlImagen = urlImagen;
     }
+
+    public Long getIdOferta() {
+        return idOferta;
+    }
+
+    public void setIdOferta(Long idOferta) {
+        this.idOferta = idOferta;
+    }
+
+
+
 }
 
+//oferta.getLocal().getNombre(); // acceder al nombre del local
+//oferta.setLocal(unLocal);      // asignar un local a la oferta

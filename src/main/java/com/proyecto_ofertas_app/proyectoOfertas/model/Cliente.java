@@ -1,40 +1,50 @@
 package com.proyecto_ofertas_app.proyectoOfertas.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import lombok.Setter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
+
 
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "clientes")
 public class Cliente {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column (name = "id_cliente")
     private Long idCliente;
-    private String nombreCliente;
-    private String dni;
-    private String email;
-    private double coordUsuarioLat;
-    private double coordUsuarioLng;
-    private LocalDateTime fechaCreacion;
-    private String contraseñaCliente;
 
-    public Cliente (Long idCliente, String nombreCliente, String dni, String email, double coordUsuarioLat, double coordUsuarioLng, LocalDateTime fechaCreacion, String contraseñaCliente) {
+    @Column (name = "nombre_cliente")
+    private String nombreCliente;
+
+    private String dni;
+
+    @Column (name = "coord_usuario_lat")
+    private Double coordClienteLat;
+
+    @Column (name = "coord_usuario_lng")
+    private Double coordClienteLng;
+
+    @Column (name = "fecha_creacion")
+    private LocalDateTime fechaCreacion;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn (name = "id_usuario",nullable = false, unique = true)
+    @JsonIgnore
+    private User user;
+
+
+    public Cliente (Long idCliente, String nombreCliente, String dni, Double coordClienteLat, Double coordClienteLng, LocalDateTime fechaCreacion) {
         this.idCliente = idCliente;
         this.nombreCliente = nombreCliente;
         this.dni = dni;
-        this.email = email;
-        this.coordUsuarioLat = coordUsuarioLat;
-        this.coordUsuarioLng = coordUsuarioLng;
+        this.coordClienteLat = coordClienteLat;
+        this.coordClienteLng = coordClienteLng;
         this.fechaCreacion = fechaCreacion;
-        this.contraseñaCliente = contraseñaCliente;
     }
 
     public Cliente () {
-
     }
 
     public Long getIdCliente() {
@@ -61,36 +71,39 @@ public class Cliente {
         this.dni = dni;
     }
 
-    public String getEmail() {
-        return email;
+    public Double getCoordClienteLat() {
+        return coordClienteLat;
     }
 
-    public void setEmail(String email) {
-        this.email = email;
+    public void setCoordClienteLat(Double coordClienteLat) {
+        this.coordClienteLat = coordClienteLat;
     }
 
-    public double getCoordUsuarioLat() {
-        return coordUsuarioLat;
+    public Double getCoordClienteLng() {
+        return coordClienteLng;
     }
 
-    public void setCoordUsuarioLat(double coordUsuarioLat) {
-        this.coordUsuarioLat = coordUsuarioLat;
+    public void setCoordClienteLng(Double coordClienteLng) {
+        this.coordClienteLng = coordClienteLng;
     }
 
-    public double getCoordUsuarioLng() {
-        return coordUsuarioLng;
-    }
-
-    public void setCoordUsuarioLng(double coordUsuarioLng) {
-        this.coordUsuarioLng = coordUsuarioLng;
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 
     public LocalDateTime getFechaCreacion() {
         return fechaCreacion;
     }
 
-
-    public void setContraseña(String contraseñaCliente) {
-        this.contraseñaCliente = contraseñaCliente;
+    public User getUser() {
+        return user;
     }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+
+
+
 }

@@ -1,42 +1,49 @@
 package com.proyecto_ofertas_app.proyectoOfertas.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.*;
 
 @Entity
+@Table (name = "locales")
 public class Local {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column (name = "id_local")
     private Long idLocal;
-    private String nombreLocal;
-    private String cuit;
-    private String email;
-    private String direccion;
-    private double coordLocalLat;
-    private double coordLocalLng;
-    private String horario;
-    private String contraseñaLocal;
 
-    public Local(Long idLocal, String nombreLocal, String cuit, String email, String direccion, double coordLocalLat, double coordLocalLng, String horario, String contraseñaLocal) {
-        this.idLocal = idLocal;
+    @Column(name = "nombre_local", nullable = false, length = 50)
+    private String nombreLocal;
+
+    @Column(name = "dni_local")
+    private String dniLocal;
+
+    private String direccion;
+
+    @Column(name = "coord_local_lat")
+    private Double coordLocalLat;
+
+    @Column(name = "coord_local_lng")
+    private Double coordLocalLng;
+
+    private String horario;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario", nullable = false, unique = true)
+    @JsonIgnore
+    private User user;
+
+    public Local(String nombreLocal, String dniLocal, String direccion, Double coordLocalLat, Double coordLocalLng, String horario) {
         this.nombreLocal = nombreLocal;
-        this.cuit = cuit;
-        this.email = email;
+        this.dniLocal = dniLocal;
         this.direccion = direccion;
         this.coordLocalLat = coordLocalLat;
         this.coordLocalLng = coordLocalLng;
         this.horario = horario;
-        this.contraseñaLocal = contraseñaLocal;
     }
 
     public Local () {
-
     }
-
-
 
     public void setIdLocal(Long idLocal) {
         this.idLocal = idLocal;
@@ -54,20 +61,12 @@ public class Local {
         this.nombreLocal = nombreLocal;
     }
 
-    public String getCuit() {
-        return cuit;
+    public String getDniLocal() {
+        return dniLocal;
     }
 
-    public void setCuit(String cuit) {
-        this.cuit = cuit;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
+    public void setDniLocal(String dniLocal) {
+        this.dniLocal = dniLocal;
     }
 
     public String getDireccion() {
@@ -78,19 +77,19 @@ public class Local {
         this.direccion = direccion;
     }
 
-    public double getCoordLocalLat() {
+    public Double getCoordLocalLat() {
         return coordLocalLat;
     }
 
-    public void setCoordLocalLat(double coordLocalLat) {
+    public void setCoordLocalLat(Double coordLocalLat) {
         this.coordLocalLat = coordLocalLat;
     }
 
-    public double getCoordLocalLng() {
+    public Double getCoordLocalLng() {
         return coordLocalLng;
     }
 
-    public void setCoordLocalLng(double coordLocalLng) {
+    public void setCoordLocalLng(Double coordLocalLng) {
         this.coordLocalLng = coordLocalLng;
     }
 
@@ -102,8 +101,11 @@ public class Local {
         this.horario = horario;
     }
 
-    public void setContraseñaLocal(String contraseñaLocal) {
-        this.contraseñaLocal = contraseñaLocal;
+    public User getUser() {
+        return user;
+    }
+    public void setUser(User user) {
+        this.user = user;
     }
 
 

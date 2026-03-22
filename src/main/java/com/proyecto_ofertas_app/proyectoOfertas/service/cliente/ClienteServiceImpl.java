@@ -1,11 +1,19 @@
 package com.proyecto_ofertas_app.proyectoOfertas.service.cliente;
 
+import com.proyecto_ofertas_app.proyectoOfertas.dto.ClienteRequest;
 import com.proyecto_ofertas_app.proyectoOfertas.model.Cliente;
+import com.proyecto_ofertas_app.proyectoOfertas.model.Role;
+import com.proyecto_ofertas_app.proyectoOfertas.model.User;
 import com.proyecto_ofertas_app.proyectoOfertas.repository.ClienteRepository;
+import com.proyecto_ofertas_app.proyectoOfertas.repository.RoleRepository;
+import com.proyecto_ofertas_app.proyectoOfertas.repository.UserRepository;
+import com.proyecto_ofertas_app.proyectoOfertas.security.UserDetailsImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,21 +21,40 @@ import java.util.Optional;
 public class ClienteServiceImpl implements ClienteService {
 
     private final ClienteRepository clienteRepository;
+    private final UserRepository userRepository;
 
     @Autowired
-    public ClienteServiceImpl(ClienteRepository clienteRepository) {
+    public ClienteServiceImpl (ClienteRepository clienteRepository,
+                              UserRepository userRepository) {
         this.clienteRepository = clienteRepository;
+        this.userRepository = userRepository;
     }
 
+
+
+
+    @Transactional
     @Override
-    public Cliente crearCliente (Cliente cliente) {
+    public Cliente crearCliente(ClienteRequest request, UserDetailsImpl userDetails) {
+
+        User user = userRepository.findByEmail(userDetails.getUsername())
+                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+        Cliente cliente = new Cliente();
+        cliente.setNombreCliente(request.getNombreCliente());
+        cliente.setDni(request.getDni());
+        cliente.setCoordClienteLat(request.getCoordUsuarioLat());
+        cliente.setCoordClienteLng(request.getCoordUsuarioLng());
+        cliente.setFechaCreacion(LocalDateTime.now());
+        cliente.setUser(user);
+
         return clienteRepository.save(cliente);
     }
 
 
     @Transactional
     @Override
-    public Optional<Cliente> patchCliente (Long idCliente, Cliente modCliente) {
+    public Optional <Cliente> patchCliente (Long idCliente, Cliente modCliente) {
         return clienteRepository.findById(idCliente).map(cliente -> {
 
            if (modCliente.getNombreCliente() != null) {
@@ -35,9 +62,6 @@ public class ClienteServiceImpl implements ClienteService {
            }
            if (modCliente.getDni() != null) {
                cliente.setDni(modCliente.getDni());
-           }
-           if (modCliente.getEmail() != null) {
-               cliente.setEmail(modCliente.getEmail());
            }
            return (cliente);
         });
@@ -48,8 +72,14 @@ public class ClienteServiceImpl implements ClienteService {
         return clienteRepository.findAll();
     }
 
+    @Transactional
     @Override
-    public void eliminarCliente (String dni) {
-        clienteRepository.deleteByDni(dni);
-    };
+    public void desactivarCliente (Long idCliente) {
+        Cliente cliente = clienteRepository.findById(idCliente).orElseThrow(
+                () -> new RuntimeException("Cliente no encontrado"));
+
+        User user = cliente.getUser();
+        user.setEnabled(false);
+    }
+
 }

@@ -1,24 +1,41 @@
 package com.proyecto_ofertas_app.proyectoOfertas.controller;
 
+import com.proyecto_ofertas_app.proyectoOfertas.dto.ClienteRequest;
+import com.proyecto_ofertas_app.proyectoOfertas.dto.LocRequest;
+import com.proyecto_ofertas_app.proyectoOfertas.dto.LocResponse;
 import com.proyecto_ofertas_app.proyectoOfertas.model.Cliente;
+import com.proyecto_ofertas_app.proyectoOfertas.model.User;
+import com.proyecto_ofertas_app.proyectoOfertas.security.UserDetailsImpl;
 import com.proyecto_ofertas_app.proyectoOfertas.service.cliente.ClienteService;
+import com.proyecto_ofertas_app.proyectoOfertas.service.geo.LocationService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
+
 @RestController
-@RequestMapping
+@RequestMapping ("/clientes")
 public class ClienteController {
 
+    //Inyeccion por constructor
+    //se inyecta la interface, no la Implementacion
     private final ClienteService clienteService;
+    private final LocationService locationService;
 
-
-    public ClienteController(ClienteService clienteService) {
+    public ClienteController(ClienteService clienteService,  LocationService locationService) {
         this.clienteService = clienteService;
+        this.locationService = locationService;
     }
 
     @PostMapping
-    public Cliente crearCliente (@RequestBody Cliente cliente) {
-        return clienteService.crearCliente(cliente);
+    public ResponseEntity<Cliente> crearCliente(
+            @RequestBody ClienteRequest request,
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        Cliente nuevoCliente = clienteService.crearCliente(request, userDetails);
+        return ResponseEntity.ok(nuevoCliente);
     }
 
     @PatchMapping("/{idCliente}")
@@ -27,6 +44,41 @@ public class ClienteController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+
+    @GetMapping
+    public ResponseEntity<List<Cliente>> verClientes () {
+        List<Cliente> listaCliente = clienteService.verClientes();
+        //verificacion para saber la lista contiene datos
+        //isEmpty() tiene por defecto el "true" en lista vacia
+        if (listaCliente.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(listaCliente);
+    }
+
+    @DeleteMapping ("/{idCliente}")
+    public ResponseEntity<Void> desactivarCliente (@PathVariable Long idCliente) {
+
+        clienteService.desactivarCliente(idCliente);
+
+        return ResponseEntity.noContent().build();
+
+    }
+
+    @PatchMapping("/ubicacion")
+    public ResponseEntity<LocResponse> actualizarUbicacion (
+            @Valid @RequestBody LocRequest dto,
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+
+        LocResponse ubicacion = locationService.actualizarUbicacionCliente(dto, userDetails);
+
+        return ResponseEntity.ok(ubicacion);
+    }
+
+}
+
+
 
 
 
@@ -74,15 +126,8 @@ public class ClienteController {
 //
 
 //
-//    @DeleteMapping("/{id}")
-//    public ResponseEntity<Void> eliminarEntidad(@PathVariable Long id) {
-//        if (entidadService.eliminarEntidad(id)) {
-//            return ResponseEntity.noContent().build();
-//        }
-//        return ResponseEntity.notFound().build();
-//    }
-//}
+
 
 //cambio de dato en columna mysql MODIFY nombre_columna nuevo_tipo;
 
-}
+

@@ -1,6 +1,9 @@
 package com.proyecto_ofertas_app.proyectoOfertas.service.local;
 
+import com.proyecto_ofertas_app.proyectoOfertas.dto.LocalRequest;
 import com.proyecto_ofertas_app.proyectoOfertas.model.Local;
+import com.proyecto_ofertas_app.proyectoOfertas.model.User;
+import com.proyecto_ofertas_app.proyectoOfertas.security.UserDetailsImpl;
 
 import java.util.List;
 import java.util.Optional;
@@ -8,11 +11,11 @@ import java.util.Optional;
 public interface LocalService {
 
     //Crear
-    Local crearLocal (Local local);
+    Local crearLocal(LocalRequest request, UserDetailsImpl user);
     //Modificacion parcial
-    Optional<Local> modificarLocal (String cuit, Local modLocal);
+    Optional<Local> modificarLocal (Long idLocal, Local modLocal);
     //Eliminar
-    void eliminarLocal (String cuit);
+    boolean eliminarLocal (Long idLocal);
     //Ver
     List<Local> verLocales();
 
