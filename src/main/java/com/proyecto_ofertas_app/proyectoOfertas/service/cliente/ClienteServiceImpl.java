@@ -1,6 +1,7 @@
 package com.proyecto_ofertas_app.proyectoOfertas.service.cliente;
 
 import com.proyecto_ofertas_app.proyectoOfertas.dto.ClienteRequest;
+import com.proyecto_ofertas_app.proyectoOfertas.exception.ClienteNotFoundException;
 import com.proyecto_ofertas_app.proyectoOfertas.model.Cliente;
 import com.proyecto_ofertas_app.proyectoOfertas.model.Role;
 import com.proyecto_ofertas_app.proyectoOfertas.model.User;
@@ -38,7 +39,7 @@ public class ClienteServiceImpl implements ClienteService {
     public Cliente crearCliente(ClienteRequest request, UserDetailsImpl userDetails) {
 
         User user = userRepository.findByEmail(userDetails.getUsername())
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new ClienteNotFoundException("Usuario no encontrado"));
 
         Cliente cliente = new Cliente();
         cliente.setNombreCliente(request.getNombreCliente());
@@ -76,7 +77,7 @@ public class ClienteServiceImpl implements ClienteService {
     @Override
     public void desactivarCliente (Long idCliente) {
         Cliente cliente = clienteRepository.findById(idCliente).orElseThrow(
-                () -> new RuntimeException("Cliente no encontrado"));
+                () -> new ClienteNotFoundException("Cliente no encontrado"));
 
         User user = cliente.getUser();
         user.setEnabled(false);
